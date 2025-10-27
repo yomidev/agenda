@@ -1,19 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
+@section('content')
+<div class="max-w-3xl mx-auto mt-8">
+    <h1 class="text-2xl font-bold mb-4">📂 Grupos</h1>
 
-<body>
-    @forelse($groups as $group)
-    <p>{{$group->name}}</p>
-    @empty
-    <p>No hay grupos registrados</p>
-    @endforelse
-</body>
+    @if (session('success'))
+        <div class="p-3 mb-4 bg-green-100 text-green-800 border border-green-300 rounded">
+            {{ session('success') }}
+        </div>
+    @endif
 
-</html>
+    <a href="{{ route('groups.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">➕ Nuevo grupo</a>
+
+    <table class="w-full mt-6 bg-white shadow rounded">
+        <thead class="bg-gray-100 text-gray-600">
+            <tr>
+                <th class="p-2 text-left">Nombre</th>
+                <th class="p-2 text-left">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($groups as $group)
+            <tr class="border-t">
+                <td class="p-2">{{ $group->name }}</td>
+                <td class="p-2 flex gap-2">
+                    <a href="{{ route('groups.edit', $group->id) }}" class="text-blue-600 hover:underline">Editar</a>
+                    <form method="POST" action="{{ route('groups.delete', $group->id) }}">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-red-600 hover:underline">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+@endsection
