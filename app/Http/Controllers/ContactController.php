@@ -14,7 +14,8 @@ class ContactController extends Controller
     }
 
     public function create(){
-        return view('contacts.create');
+        $groups = Group::all();
+        return view('contacts.create', compact('groups'));
     }
 
     public function store(Request $request){
@@ -22,15 +23,15 @@ class ContactController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'nullable|email|max:255|unique:contacts,email',
             'address' => 'nullable|string|max:500',
-            'id_group' => 'required|exists:groups,id',
-            'phones.*' => 'requiered|string|max:20',
+            'group' => 'required|exists:groups,id',
+            'phones.*' => 'required|string|max:20',
         ]);
 
         $contact = Contact::create([
             'name' => $request->name,
             'email' => $request->email,
             'address' => $request->address,
-            'id_group' => $request->id_group,
+            'id_group' => $request->group,
         ]);
 
         try{
@@ -55,7 +56,7 @@ class ContactController extends Controller
             'email' => 'nullable|email|max:255|unique:contacts,email,'.$id,
             'address' => 'nullable|string|max:500',
             'id_group' => 'required|exists:groups,id',
-            'phones.*' => 'requiered|string|max:20',
+            'phones.*' => 'required|string|max:20',
         ]);
 
         $contact = Contact::findOrFail($id);

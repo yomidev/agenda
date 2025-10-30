@@ -35,7 +35,7 @@ class GroupController extends Controller
 
     public function update(Request $request, $id){
         $request->validate([
-            'name' => 'required|string|max:255|unique:groups,name,'.$id,
+            'name' => 'required|string|max:255|unique:groups,name,',
         ]);
 
         $group = Group::findOrFail($id);
@@ -46,7 +46,7 @@ class GroupController extends Controller
         return redirect()->route('groups.index')->with('success', 'Grupo actualizado correctamente.');
     }
 
-    public function destroy($id){
+    public function delete($id){
         $group = Group::findOrFail($id);
         $group->delete();
 

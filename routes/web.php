@@ -4,8 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\ContactController;
 
-Route::get('/', function () {
-   redirect()->route('contacts.index');
+Route::get('/', function (){
+   return redirect()->route('contacts.index');
 });
 
 Route::get('/groups',[GroupController::class, 'index'])->name('groups.index');
