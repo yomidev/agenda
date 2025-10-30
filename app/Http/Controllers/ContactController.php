@@ -37,7 +37,7 @@ class ContactController extends Controller
         try{
             foreach($request->phones as $phone){
                 $contact->phones()->create([
-                    'phone_number' => $phone,
+                    'number' => $phone,
                 ]);
             }
             return redirect()->route('contacts.index')->with('success', 'Contacto creado correctamente.');
@@ -53,9 +53,9 @@ class ContactController extends Controller
     public function update(Request $request, $id){
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255|unique:contacts,email,'.$id,
+            'email' => 'nullable|email|max:255|unique:contacts,email',
             'address' => 'nullable|string|max:500',
-            'id_group' => 'required|exists:groups,id',
+            'group' => 'required|exists:groups,id',
             'phones.*' => 'required|string|max:20',
         ]);
 
@@ -64,14 +64,14 @@ class ContactController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'address' => $request->address,
-            'id_group' => $request->id_group,
+            'id_group' => $request->group,
         ]);
 
         try{
             $contact->phones()->delete();
             foreach($request->phones as $phone){
                 $contact->phones()->create([
-                    'phone_number' => $phone,
+                    'number' => $phone,
                 ]);
             }
             return redirect()->route('contacts.index')->with('success', 'Contacto actualizado correctamente.');
@@ -80,7 +80,7 @@ class ContactController extends Controller
         }
     }
 
-    public function destroy($id){
+    public function delete($id){
         $contact = Contact::findOrFail($id);
         $contact->delete();
 
