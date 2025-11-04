@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Contact extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'email', 'address', 'id_group'];
+    protected $fillable = ['id', 'name', 'email', 'address', 'id_group'];
 
     public function group()
     {
