@@ -22,4 +22,4 @@ Route::post('/contacts/store', [ContactController::class, 'store'])->name('conta
 Route::get('/contacts/edit/{id}',[ContactController::class, 'edit'])->name('contacts.edit');
 Route::put('/contacts/update/{id}', [ContactController::class, 'update'])->name('contacts.update');
 Route::delete('/contacts/delete/{id}', [ContactController::class, 'delete'])->name('contacts.delete');
-Route::get('/contacts/{id}', [ContactController::class, 'view'])->name('contacts.view');
+Route::get('/contacts1/{id}', [ContactController::class, 'view'])->name('contacts.view');
